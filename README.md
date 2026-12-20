@@ -1,8 +1,12 @@
 # minimum-viable-context
 
-How little context does an AI agent need to take over a task? Compare handoff strategies for accuracy, context size, and unnecessary disclosure.
+**How much evidence does an agent need to take over a release decision?**
 
-**One failed gate is enough to block a release. A passing release needs all three.** This asymmetry lets a sender reduce an evidence packet without dropping the evidence needed for this particular decision.
+One failed gate is enough to block a release. A passing release needs all three. I tested whether a sender could use that difference to share fewer records without changing the decision.
+
+Across **32 synthetic handoffs**, a rule-based receiver got all 32 decisions right with either the full packet or the smallest sufficient subset. The smaller packets used **86.6% fewer JSON bytes** in total and contained zero unrelated private fields. An even shorter, unversioned summary led to three incorrect releases.
+
+[Compare packet sizes and outcomes](#results) · [Inspect the cases](results.json)
 
 ## Try the offline experiment
 
@@ -15,7 +19,7 @@ python -m unittest -v
 python evaluate.py minimal
 ```
 
-## Results for the rule-based receiver
+## Results
 
 | Packet | Correct out of 32 | Wrong releases | Total JSON bytes | Unrelated private fields sent |
 |---|---:|---:|---:|---:|
